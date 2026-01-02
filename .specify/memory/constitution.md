@@ -1,55 +1,68 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# CLI-based Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Correctness First
+All code must be bug-free and logically sound Python code. Every function should be tested for edge cases and handle errors gracefully. Code quality takes precedence over feature velocity.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI-First Design
+The application must be designed primarily for command-line interaction with text-based input and output. No graphical user interface components should be included. The interface should be intuitive and efficient for terminal users.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Beginner-Friendly Clarity
+Code structure must be clean and readable with appropriate comments where logic is non-obvious. Functions should be small and well-named to make the codebase approachable for Python beginners learning CLI applications.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Maintainability
+Code must be modular with clear separation of concerns between functions. Each function should have a single responsibility and be reusable where possible. This ensures long-term maintainability and ease of modification.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Cross-Platform Compatibility
+The application must run consistently across Windows, Linux, and macOS operating systems. All file paths and system interactions must be compatible with different operating system conventions.
 
-### [PRINCIPLE_6_NAME]
+### VI. Functional Completeness
+The application must implement all core todo management features: add new todos, view all todos, mark todos as completed, delete todos, and exit safely. Each todo must include ID, title, completion status, and optional timestamp.
 
+## Standards and Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack
+- Language: Python 3.10+ 
+- Interface: Command Line Interface (CLI) only
+- No external heavy frameworks unless clearly justified
+- Code must follow PEP 8 style guidelines
+- Data persistence using JSON file or SQLite (as specified)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Code Quality Requirements
+- Functions should be small and reusable
+- Meaningful variable and function names
+- Error handling for invalid user input
+- No hard-coded paths
+- Clear menu-driven interface
+- User-friendly prompts
+- Input validation for all choices
+- Confirmation before delete actions
+- Graceful exit without data loss
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Deployment and Execution
+- Must run from terminal using: `python main.py`
+- No GUI libraries (Tkinter, PyQt, etc.)
+- No internet dependency
+- Code must be runnable offline
+- Single-command setup (no complex installation)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Documentation Standards
+- Inline comments where logic is non-obvious
+- Short README-style explanation at top of file or separate section
+- Explain how to run the app, how data is stored, and available commands/features
+- Focus on clarity over cleverness
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Success Criteria
+- App runs without errors on first execution
+- All core features work as expected
+- Todos persist between runs
+- Code is readable and logically structured
+- CLI experience is simple and intuitive
+- Suitable for beginners learning Python CLI apps
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development decisions for the CLI-based Todo Application. All code submissions must comply with these principles. Amendments to this constitution require documentation of the change, approval from project maintainers, and a migration plan if needed.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-01 | **Last Amended**: 2026-01-01
